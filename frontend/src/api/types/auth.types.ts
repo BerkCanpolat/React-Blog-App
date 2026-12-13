@@ -33,7 +33,9 @@ export interface LoginResponse {
 };
 
 export interface RefreshResponse {
-    accessToken: string;
+    data: {
+        accessToken: string;
+    }
 };
 
 export interface UserResponse {
