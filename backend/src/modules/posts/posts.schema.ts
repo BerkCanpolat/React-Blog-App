@@ -4,13 +4,12 @@ import { z } from "zod";
 const tagIdsSchema = z
     .array(z.number().int().positive())
     .max(20)
-    .default([])
     .refine(
         (ids) => new Set(ids).size === ids.length,
         "Etiketler tekrar edemez."
     );
 
-export const createPostSchema = z.object({
+const postSchema = z.object({
     title: z.string().trim().min(3).max(180),
     excerpt: z.string().trim().min(10).max(300),
     content: z.string().trim().min(20).max(100000),
@@ -19,13 +18,20 @@ export const createPostSchema = z.object({
         z.literal(""),
         z.null(),
     ]).optional().transform((value) => value || null),
-    status: z.enum(["draft", "published"]).default("draft"),
-    isFeatured: z.boolean().default(false),
+    status: z.enum(["draft", "published"]),
+    isFeatured: z.boolean(),
     categoryId: z.number().int().positive(),
     tagIds: tagIdsSchema,
 }).strict();
 
-export const updatePostSchema = createPostSchema.partial();
+// Varsayılanlar yalnızca yeni yazılara uygulanır.
+export const createPostSchema = postSchema.extend({
+    status: postSchema.shape.status.default("draft"),
+    isFeatured: postSchema.shape.isFeatured.default(false),
+    tagIds: tagIdsSchema.default([]),
+});
+
+export const updatePostSchema = postSchema.partial();
 
 export const postIdSchema = z.object({
     id: z.coerce.number().int().positive(),

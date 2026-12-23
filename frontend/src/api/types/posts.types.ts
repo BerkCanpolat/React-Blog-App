@@ -10,7 +10,7 @@ export interface BlogPostData {
     slug: string;
     excerpt: string;
     content: string;
-    cover_image_url: string;
+    cover_image_url: string | null;
     status: "draft" | "published";
     views: number;
     is_featured: boolean;
@@ -35,13 +35,27 @@ export interface BlogPostInput {
     title: string;
     excerpt: string;
     content: string;
-    coverImageUrl: string | null;
-    status: "draft" | "published";
-    isFeatured: boolean;
+    coverImageUrl?: string | null;
+    status?: "draft" | "published";
+    isFeatured?: boolean;
     categoryId: number;
-    tagIds: number[];
-
+    tagIds?: number[];
 }
+
+export interface Pagination {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+}
+
+export interface BlogPostListResponse {
+    success: boolean;
+    data: BlogPostData[];
+    pagination: Pagination;
+}
+
+export type BlogPostUpdateInput = Partial<BlogPostInput>;
 
 
 // POST YAZISI ÇEKMEK İÇİN BİLGİLER

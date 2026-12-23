@@ -26,24 +26,28 @@ export interface RegisterResponse {
 
 export interface LoginResponse {
     success: boolean;
-    accessToken: string;
     data: {
+        accessToken: string;
         user: AuthUser;
     }
 };
 
 export interface RefreshResponse {
+    success: boolean,
     data: {
         accessToken: string;
+        user: AuthUser;
     }
 };
 
 export interface UserResponse {
+    success: boolean;
     data: {
         user: AuthUser;
     }
 };
 
 export interface LogoutResponse {
+    success: boolean;
     message: string;
 }

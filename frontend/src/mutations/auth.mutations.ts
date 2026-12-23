@@ -17,7 +17,7 @@ export const useLogin = () => {
     });
 };
 
-export const uselogin = () => {
+export const useLogout = () => {
     return useMutation({
         mutationFn: serviceManager.auth.logout.bind(
             serviceManager.auth

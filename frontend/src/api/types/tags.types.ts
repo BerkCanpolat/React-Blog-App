@@ -16,6 +16,13 @@ export interface TagsInput {
     name: string;
 }
 
+export interface TagsListResponse {
+    success: boolean;
+    data: {
+        tags: TagsData[];
+    };
+}
+
 //TAGS
 // {
 //     "success": true,

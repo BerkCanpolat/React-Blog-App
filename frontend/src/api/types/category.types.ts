@@ -17,6 +17,14 @@ export interface CategoryInput {
     name: string;
 }
 
+
+export interface CategoryListResponse {
+    success: boolean;
+    data: {
+        categories: CategoryData[];
+    };
+}
+
 //KATEGORİ
 // {
 //     "success": true,
