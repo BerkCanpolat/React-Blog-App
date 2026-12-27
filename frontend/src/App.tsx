@@ -1,4 +1,3 @@
-import './App.css'
 import Home from './pages/Home/Home'
 import { Route, Routes } from 'react-router-dom';
 import Deneme from './pages/Home/Deneme';

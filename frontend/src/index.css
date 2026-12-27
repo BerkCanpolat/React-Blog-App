@@ -1,111 +1,491 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    color-scheme: light;
+    /* Sayfa ve içerik */
+    --gb-background: #FFFFFF; /* Sayfa zemini */
+    --gb-surface: #FFFFFF; /* Kart, üst menü ve pencere */
+    --gb-heading: #0B2048; /* Ana başlık */
+    --gb-foreground: #132C54; /* Genel metin ve form etiketi */
+    --gb-muted: #546986; /* Açıklama, tarih ve sayaç */
+    --gb-article: #304563; /* Yazı ve yorum metni */
+    --gb-nav: #304562; /* Menü metni */
+    --gb-border: #DCE5F2; /* Kart kenarı ve ayırıcı */
+    --gb-soft: #F6F9FD; /* Tablo başlığı ve alıntı */
+    --gb-subtle: #EAF1FF; /* Rozet, seçim ve ikincil düğme zemini */
+    --gb-selection: #EEF4FF; /* Seçili kategori ve bilgi kutusu */
+    --gb-tag: #EDF3FF; /* Etiket zemini */
+    --gb-tag-text: #204EB1; /* Etiket metni */
+    --gb-note: #2464FF; /* Bilgi kutusu çizgisi */
+    --gb-comment: #FCFDFF; /* Yorum yazma alanı */
+    --gb-media: #233D59; /* Görsel yüklenmeden önceki zemin */
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+    /* Marka ve işlemler */
+    --gb-primary: #205BFF; /* Bağlantı ve etkin menü metni */
+    --gb-solid: #205BFF; /* Dolu rozet ve seçili sayfa */
+    --gb-on-primary: #FFFFFF; /* Dolu düğme ve rozet yazısı */
+    --gb-action-start: #1755FF; /* Ana düğme geçişinin başı */
+    --gb-action-end: #366BFF; /* Ana düğme geçişinin sonu */
+    --gb-outline: #D7E0EE; /* İkincil düğme kenarı */
+    --gb-secondary: #164FDB; /* Açık mavi düğme yazısı */
+    --gb-badge: #164ED4; /* Kategori rozeti metni */
+    --gb-action-icon: #294669; /* Düzenleme simgesi */
+    --gb-page-number: #274264; /* Sayfa numarası */
+    --gb-disabled: #A4B2C9; /* Pasif sayfa oku */
+    --gb-logo-base: #1549DA; /* Oyun kolunun alt rengi */
+    --gb-logo-top: #2871FF; /* Oyun kolunun üst rengi */
+    --gb-logo-mark: #FFFFFF; /* Oyun kolu işaretleri */
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    /* Formlar ve oturum */
+    --gb-auth: #F0F6FF; /* Giriş ve kayıt sayfası zemini */
+    --gb-auth-glow: #DAE9FF; /* Oturum sayfasındaki ışık */
+    --gb-input: #FFFFFF; /* Form alanı zemini */
+    --gb-input-border: #D3DEED; /* Form alanı kenarı */
+    --gb-input-icon: #455E81; /* Alan simgesi */
+    --gb-placeholder: #72839D; /* Örnek değer */
+    --gb-or: #7285A1; /* Giriş formundaki ayraç yazısı */
+    --gb-search: #F8FAFE; /* Arama kutusu */
+    --gb-search-focus: #366BFF; /* Arama odağı kenarı */
+    --gb-search-ring: #EAF2FF; /* Arama odağı halkası */
+    --gb-focus: #2861FF; /* Form odağı kenarı */
+    --gb-toggle: #D3DDEA; /* Kapalı anahtar */
+    --gb-toggle-knob: #FFFFFF; /* Anahtarın dairesi */
+    --gb-invalid: #FFFAFA; /* Hatalı alan zemini */
+    --gb-invalid-border: #EE6C7B; /* Hatalı alan kenarı */
+    --gb-error: #CF2F43; /* Form hatası */
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+    /* Durumlar */
+    --gb-success: #00875B; /* Başarı */
+    --gb-published: #037754; /* Yayında metni */
+    --gb-published-soft: #DBF8EE; /* Yayında zemini */
+    --gb-draft: #A64F00; /* Taslak metni */
+    --gb-draft-soft: #FFF0D9; /* Taslak zemini */
+    --gb-neutral: #EDF2F8; /* Nötr rozet zemini */
+    --gb-danger: #DC364E; /* Silme simgesi ve uyarı */
+    --gb-destructive: #DB364D; /* Silme düğmesi */
+
+    /* Panel ve tablolar */
+    --gb-admin: #F6F8FC; /* Yönetim zemini */
+    --gb-sidebar-line: #DFE6F1; /* Sol menü kenarı */
+    --gb-sidebar-text: #3E5374; /* Sol menü yazısı */
+    --gb-sidebar-label: #7286A2; /* Sol menü bölüm başlığı */
+    --gb-active-start: #1858FF; /* Etkin yönetim menüsü başlangıcı */
+    --gb-active-end: #366FFF; /* Etkin yönetim menüsü sonu */
+    --gb-stat: #3D5576; /* İstatistik başlığı */
+    --gb-stat-blue: #185AFF; /* Mavi sayaç simgesi */
+    --gb-stat-violet: #7750CD; /* Mor sayaç simgesi */
+    --gb-stat-violet-soft: #F3EEFF; /* Mor sayaç zemini */
+    --gb-stat-green: #038966; /* Yeşil sayaç simgesi */
+    --gb-stat-green-soft: #E5F9F2; /* Yeşil sayaç zemini */
+    --gb-stat-orange: #E17515; /* Turuncu sayaç simgesi */
+    --gb-stat-orange-soft: #FFF2E5; /* Turuncu sayaç zemini */
+    --gb-list-line: #E9EEF6; /* Yönetim listesi ayırıcı */
+    --gb-table-heading: #445975; /* Sütun başlığı metni */
+    --gb-table-line: #E6ECF5; /* Tablo satırı kenarı */
+    --gb-table-footer: #E3EAF4; /* Tablo alt çizgisi */
+    --gb-upload: #F7FAFF; /* Kapak alanı zemini */
+    --gb-upload-text: #7184A0; /* Kapak alanı simgesi */
+    --gb-upload-line: #CDDAEA; /* Kapak alanı kesikli çizgisi */
+    --gb-editor-icon: #3064DC; /* Editör simgesi */
+    --gb-time-icon: #8898AF; /* Saat simgesi */
+    --gb-overlay: #0C20495E; /* Pencere arkası perde */
+
+    /* Görseller ve simgeler */
+    --gb-on-image: #FFFFFF; /* Görsel üzerindeki başlık */
+    --gb-hero-copy: #F2F6FF; /* Manşet açıklaması */
+    --gb-banner-copy: #F2F7FF; /* Kategori açıklaması */
+    --gb-hero-bottom: #04122CA6; /* Manşet alt gölge */
+    --gb-hero-left: #031026B8; /* Manşet sol gölge */
+    --gb-banner-left: #041327DC; /* Kategori görseli koyu geçiş */
+    --gb-banner-mid: #0C213633; /* Kategori görseli ara geçiş */
+    --gb-image-button: #09142668; /* Manşet ok zemini */
+    --gb-image-dot: #FFFFFF85; /* Manşet noktası ve ok kenarı */
+    --gb-avatar-start: #EAF2FF; /* Profil geçişi başlangıcı */
+    --gb-avatar-end: #CEE0FF; /* Profil geçişi sonu */
+    --gb-avatar-text: #1953BD; /* Profil baş harfleri */
+    --gb-breadcrumb: #8596AD; /* Sayfa yolu oku */
+    --gb-chevron: #93A5C0; /* Kategori oku */
+    --gb-more: #8294AE; /* Sonuç satırı oku */
+
+    /* Kategoriler ve kullanıcı renkleri */
+    --gb-fps: #1362EF; /* FPS */
+    --gb-rpg: #6A48DB; /* RPG */
+    --gb-strategy: #3265BD; /* Strateji */
+    --gb-news: #765ACC; /* Haber */
+    --gb-survival: #0B9573; /* Hayatta Kalma */
+    --gb-racing: #E14A57; /* Yarış */
+    --gb-indie: #EF792D; /* Bağımsız */
+    --gb-sports: #1D9B57; /* Spor */
+    --gb-mmo: #2B5B96; /* MMO */
+    --gb-action-game: #E49605; /* Aksiyon */
+    --gb-adventure: #12A6B0; /* Macera */
+    --gb-simulation: #6744B3; /* Simülasyon */
+
+    /* Gölge renkleri */
+    --gb-shade-card: #24396305; /* Kart ve üst menü */
+    --gb-shade-action: #133ABD16; /* Ana düğme */
+    --gb-shade-hero: #00000066; /* Manşet metni */
+    --gb-shade-auth: #15396F16; /* Giriş kutusu geniş gölge */
+    --gb-shade-auth-edge: #1853AC09; /* Giriş kutusu yakın gölge */
+    --gb-shade-active: #114DD520; /* Aktif menü */
+    --gb-shade-knob: #283D6040; /* Anahtar */
+    --gb-shade-modal: #04174225; /* Açılır pencere */
+
+    /* Yorum avatarları */
+    --gb-fps-soft: #1362EF16; /* FPS tonunda avatar */
+    --gb-rpg-soft: #6A48DB16; /* RPG tonunda avatar */
+    --gb-strategy-soft: #3265BD16; /* Strateji tonunda avatar */
+    --gb-news-soft: #765ACC16; /* Haber tonunda avatar */
+    --gb-survival-soft: #0B957316; /* Hayatta Kalma tonunda avatar */
+    --gb-racing-soft: #E14A5716; /* Yarış tonunda avatar */
+    --gb-indie-soft: #EF792D16; /* Bağımsız tonunda avatar */
+    --gb-sports-soft: #1D9B5716; /* Spor tonunda avatar */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+:root.dark {
+    color-scheme: dark;
+    /* Sayfa ve içerik */
+    --gb-background: #0A1221;
+    --gb-surface: #111E32;
+    --gb-heading: #F1F6FF;
+    --gb-foreground: #DDE8FA;
+    --gb-muted: #A4B7D2;
+    --gb-article: #C8D7ED;
+    --gb-nav: #BCCFEA;
+    --gb-border: #293C58;
+    --gb-soft: #192941;
+    --gb-subtle: #1B335A;
+    --gb-selection: #162E55;
+    --gb-tag: #192F54;
+    --gb-tag-text: #A5C6FF;
+    --gb-note: #6699FF;
+    --gb-comment: #122137;
+    --gb-media: #16253D;
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+    /* Marka ve işlemler */
+    --gb-primary: #85AFFF;
+    --gb-solid: #2157DF;
+    --gb-on-primary: #FFFFFF;
+    --gb-action-start: #174DD1;
+    --gb-action-end: #2C60EA;
+    --gb-outline: #354B69;
+    --gb-secondary: #A1C2FF;
+    --gb-badge: #A3C3FF;
+    --gb-action-icon: #B5CAEB;
+    --gb-page-number: #BED1EF;
+    --gb-disabled: #667E9F;
+    --gb-logo-base: #1549DA;
+    --gb-logo-top: #2871FF;
+    --gb-logo-mark: #FFFFFF;
+
+    /* Formlar ve oturum */
+    --gb-auth: #0A1426;
+    --gb-auth-glow: #183765;
+    --gb-input: #0E1A2F;
+    --gb-input-border: #39506F;
+    --gb-input-icon: #B7CCEB;
+    --gb-placeholder: #95AAC9;
+    --gb-or: #9BB0CF;
+    --gb-search: #16243B;
+    --gb-search-focus: #799FFF;
+    --gb-search-ring: #1C365D;
+    --gb-focus: #7BA4FF;
+    --gb-toggle: #405573;
+    --gb-toggle-knob: #FFFFFF;
+    --gb-invalid: #341C2B;
+    --gb-invalid-border: #EB768D;
+    --gb-error: #FF90A1;
+
+    /* Durumlar */
+    --gb-success: #64DFB5;
+    --gb-published: #70E8B8;
+    --gb-published-soft: #103C36;
+    --gb-draft: #FFBD73;
+    --gb-draft-soft: #462D19;
+    --gb-neutral: #25344D;
+    --gb-danger: #FF8294;
+    --gb-destructive: #C02F49;
+
+    /* Panel ve tablolar */
+    --gb-admin: #0A1221;
+    --gb-sidebar-line: #2B3D58;
+    --gb-sidebar-text: #B1C5E2;
+    --gb-sidebar-label: #95ABCC;
+    --gb-active-start: #174DD1;
+    --gb-active-end: #2A5DE0;
+    --gb-stat: #AEC4E4;
+    --gb-stat-blue: #80ADFF;
+    --gb-stat-violet: #C3A6FF;
+    --gb-stat-violet-soft: #30284A;
+    --gb-stat-green: #67E3B3;
+    --gb-stat-green-soft: #13382F;
+    --gb-stat-orange: #FFB16C;
+    --gb-stat-orange-soft: #3C2C21;
+    --gb-list-line: #293A54;
+    --gb-table-heading: #BFD0E9;
+    --gb-table-line: #263951;
+    --gb-table-footer: #2C3F5C;
+    --gb-upload: #16263D;
+    --gb-upload-text: #A2B6D2;
+    --gb-upload-line: #3C557A;
+    --gb-editor-icon: #91B6FF;
+    --gb-time-icon: #9EB1CF;
+    --gb-overlay: #010817AD;
+
+    /* Görseller ve simgeler */
+    --gb-on-image: #FFFFFF;
+    --gb-hero-copy: #F2F6FF;
+    --gb-banner-copy: #F2F7FF;
+    --gb-hero-bottom: #04122CA6;
+    --gb-hero-left: #031026B8;
+    --gb-banner-left: #041327DC;
+    --gb-banner-mid: #0C213633;
+    --gb-image-button: #09142668;
+    --gb-image-dot: #FFFFFF85;
+    --gb-avatar-start: #244475;
+    --gb-avatar-end: #1C335C;
+    --gb-avatar-text: #AFCEFF;
+    --gb-breadcrumb: #8EA4C6;
+    --gb-chevron: #849BC0;
+    --gb-more: #97B0D1;
+
+    /* Kategoriler ve kullanıcı renkleri */
+    --gb-fps: #83B3FF;
+    --gb-rpg: #B89CFF;
+    --gb-strategy: #94B9F9;
+    --gb-news: #C1ADFF;
+    --gb-survival: #56DBB0;
+    --gb-racing: #FF899D;
+    --gb-indie: #FFAA70;
+    --gb-sports: #78DF9D;
+    --gb-mmo: #8EBDF4;
+    --gb-action-game: #FFC054;
+    --gb-adventure: #62D8E3;
+    --gb-simulation: #B59CEF;
+
+    /* Gölge renkleri */
+    --gb-shade-card: #0008142B;
+    --gb-shade-action: #030F3650;
+    --gb-shade-hero: #00000066;
+    --gb-shade-auth: #00081766;
+    --gb-shade-auth-edge: #00081735;
+    --gb-shade-active: #030E2E60;
+    --gb-shade-knob: #00081470;
+    --gb-shade-modal: #00040E80;
+
+    /* Yorum avatarları */
+    --gb-fps-soft: #83B3FF24;
+    --gb-rpg-soft: #B89CFF24;
+    --gb-strategy-soft: #94B9F924;
+    --gb-news-soft: #C1ADFF24;
+    --gb-survival-soft: #56DBB024;
+    --gb-racing-soft: #FF899D24;
+    --gb-indie-soft: #FFAA7024;
+    --gb-sports-soft: #78DF9D24;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+@theme inline {
+    /* Sayfa ve içerik */
+    --color-background: var(--gb-background);
+    --color-surface: var(--gb-surface);
+    --color-heading: var(--gb-heading);
+    --color-foreground: var(--gb-foreground);
+    --color-muted: var(--gb-muted);
+    --color-article: var(--gb-article);
+    --color-nav: var(--gb-nav);
+    --color-border: var(--gb-border);
+    --color-soft: var(--gb-soft);
+    --color-subtle: var(--gb-subtle);
+    --color-selection: var(--gb-selection);
+    --color-tag: var(--gb-tag);
+    --color-tag-text: var(--gb-tag-text);
+    --color-note: var(--gb-note);
+    --color-comment: var(--gb-comment);
+    --color-media: var(--gb-media);
+
+    /* Marka ve işlemler */
+    --color-primary: var(--gb-primary);
+    --color-solid: var(--gb-solid);
+    --color-on-primary: var(--gb-on-primary);
+    --color-action-start: var(--gb-action-start);
+    --color-action-end: var(--gb-action-end);
+    --color-outline: var(--gb-outline);
+    --color-secondary: var(--gb-secondary);
+    --color-badge: var(--gb-badge);
+    --color-action-icon: var(--gb-action-icon);
+    --color-page-number: var(--gb-page-number);
+    --color-disabled: var(--gb-disabled);
+    --color-logo-base: var(--gb-logo-base);
+    --color-logo-top: var(--gb-logo-top);
+    --color-logo-mark: var(--gb-logo-mark);
+
+    /* Formlar ve oturum */
+    --color-auth: var(--gb-auth);
+    --color-auth-glow: var(--gb-auth-glow);
+    --color-input: var(--gb-input);
+    --color-input-border: var(--gb-input-border);
+    --color-input-icon: var(--gb-input-icon);
+    --color-placeholder: var(--gb-placeholder);
+    --color-or: var(--gb-or);
+    --color-search: var(--gb-search);
+    --color-search-focus: var(--gb-search-focus);
+    --color-search-ring: var(--gb-search-ring);
+    --color-focus: var(--gb-focus);
+    --color-toggle: var(--gb-toggle);
+    --color-toggle-knob: var(--gb-toggle-knob);
+    --color-invalid: var(--gb-invalid);
+    --color-invalid-border: var(--gb-invalid-border);
+    --color-error: var(--gb-error);
+
+    /* Durumlar */
+    --color-success: var(--gb-success);
+    --color-published: var(--gb-published);
+    --color-published-soft: var(--gb-published-soft);
+    --color-draft: var(--gb-draft);
+    --color-draft-soft: var(--gb-draft-soft);
+    --color-neutral: var(--gb-neutral);
+    --color-danger: var(--gb-danger);
+    --color-destructive: var(--gb-destructive);
+
+    /* Panel ve tablolar */
+    --color-admin: var(--gb-admin);
+    --color-sidebar-line: var(--gb-sidebar-line);
+    --color-sidebar-text: var(--gb-sidebar-text);
+    --color-sidebar-label: var(--gb-sidebar-label);
+    --color-active-start: var(--gb-active-start);
+    --color-active-end: var(--gb-active-end);
+    --color-stat: var(--gb-stat);
+    --color-stat-blue: var(--gb-stat-blue);
+    --color-stat-violet: var(--gb-stat-violet);
+    --color-stat-violet-soft: var(--gb-stat-violet-soft);
+    --color-stat-green: var(--gb-stat-green);
+    --color-stat-green-soft: var(--gb-stat-green-soft);
+    --color-stat-orange: var(--gb-stat-orange);
+    --color-stat-orange-soft: var(--gb-stat-orange-soft);
+    --color-list-line: var(--gb-list-line);
+    --color-table-heading: var(--gb-table-heading);
+    --color-table-line: var(--gb-table-line);
+    --color-table-footer: var(--gb-table-footer);
+    --color-upload: var(--gb-upload);
+    --color-upload-text: var(--gb-upload-text);
+    --color-upload-line: var(--gb-upload-line);
+    --color-editor-icon: var(--gb-editor-icon);
+    --color-time-icon: var(--gb-time-icon);
+    --color-overlay: var(--gb-overlay);
+
+    /* Görseller ve simgeler */
+    --color-on-image: var(--gb-on-image);
+    --color-hero-copy: var(--gb-hero-copy);
+    --color-banner-copy: var(--gb-banner-copy);
+    --color-hero-bottom: var(--gb-hero-bottom);
+    --color-hero-left: var(--gb-hero-left);
+    --color-banner-left: var(--gb-banner-left);
+    --color-banner-mid: var(--gb-banner-mid);
+    --color-image-button: var(--gb-image-button);
+    --color-image-dot: var(--gb-image-dot);
+    --color-avatar-start: var(--gb-avatar-start);
+    --color-avatar-end: var(--gb-avatar-end);
+    --color-avatar-text: var(--gb-avatar-text);
+    --color-breadcrumb: var(--gb-breadcrumb);
+    --color-chevron: var(--gb-chevron);
+    --color-more: var(--gb-more);
+
+    /* Kategoriler ve kullanıcı renkleri */
+    --color-fps: var(--gb-fps);
+    --color-rpg: var(--gb-rpg);
+    --color-strategy: var(--gb-strategy);
+    --color-news: var(--gb-news);
+    --color-survival: var(--gb-survival);
+    --color-racing: var(--gb-racing);
+    --color-indie: var(--gb-indie);
+    --color-sports: var(--gb-sports);
+    --color-mmo: var(--gb-mmo);
+    --color-action-game: var(--gb-action-game);
+    --color-adventure: var(--gb-adventure);
+    --color-simulation: var(--gb-simulation);
+
+    /* Gölge renkleri */
+    --color-shade-card: var(--gb-shade-card);
+    --color-shade-action: var(--gb-shade-action);
+    --color-shade-hero: var(--gb-shade-hero);
+    --color-shade-auth: var(--gb-shade-auth);
+    --color-shade-auth-edge: var(--gb-shade-auth-edge);
+    --color-shade-active: var(--gb-shade-active);
+    --color-shade-knob: var(--gb-shade-knob);
+    --color-shade-modal: var(--gb-shade-modal);
+
+    /* Yorum avatarları */
+    --color-fps-soft: var(--gb-fps-soft);
+    --color-rpg-soft: var(--gb-rpg-soft);
+    --color-strategy-soft: var(--gb-strategy-soft);
+    --color-news-soft: var(--gb-news-soft);
+    --color-survival-soft: var(--gb-survival-soft);
+    --color-racing-soft: var(--gb-racing-soft);
+    --color-indie-soft: var(--gb-indie-soft);
+    --color-sports-soft: var(--gb-sports-soft);
 }
 
-body {
-  margin: 0;
+/* Tasarımdaki çok renkli geçişler ve gölgeler */
+@utility shadow-panel {
+    box-shadow: 0 2px 5px var(--gb-shade-card);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+@utility bg-action {
+    background: linear-gradient(115deg,var(--gb-action-start),var(--gb-action-end));
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+@utility shadow-action {
+    box-shadow: 0 2px 4px var(--gb-shade-action);
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+@utility shadow-search-focus {
+    box-shadow: 0 0 0 4px var(--gb-search-ring);
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@utility text-shadow-hero {
+    text-shadow: 0 1px 4px var(--gb-shade-hero);
+}
+
+@utility bg-hero-shade {
+    background: linear-gradient(0deg,var(--gb-hero-bottom),transparent 72%),linear-gradient(90deg,var(--gb-hero-left),transparent 76%);
+}
+
+@utility bg-banner-shade {
+    background: linear-gradient(90deg,var(--gb-banner-left),var(--gb-banner-mid) 60%,transparent);
+}
+
+@utility bg-auth-page {
+    background: radial-gradient(ellipse at 70% 70%,var(--gb-auth-glow),transparent 68%),var(--gb-auth);
+}
+
+@utility shadow-auth {
+    box-shadow: 0 14px 68px var(--gb-shade-auth),0 2px 7px var(--gb-shade-auth-edge);
+}
+
+@utility bg-active-menu {
+    background: linear-gradient(112deg,var(--gb-active-start),var(--gb-active-end));
+}
+
+@utility shadow-active-menu {
+    box-shadow: 0 3px 8px var(--gb-shade-active);
+}
+
+@utility shadow-knob {
+    box-shadow: 0 1px 4px var(--gb-shade-knob);
+}
+
+@utility shadow-dialog {
+    box-shadow: 0 24px 60px var(--gb-shade-modal);
+}
+
+@utility shadow-field-focus {
+    box-shadow: 0 0 0 3px var(--gb-subtle);
+}
+
+@layer base {
+    body {
+        @apply bg-background text-foreground;
+    }
 }
